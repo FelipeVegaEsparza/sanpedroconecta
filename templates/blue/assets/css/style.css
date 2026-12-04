@@ -1214,33 +1214,57 @@ a:hover {
   font-family: 'JetBrains Mono', monospace;
 }
 
-/* Weather Widget */
-.weather-widget-body {
-  padding: 12px;
+/* Weather Section */
+.weather-section {
+  padding: 0 0 40px;
 }
 
-.weather-widget-body iframe {
+.weather-panel {
+  border-radius: 8px;
+  overflow: hidden;
+}
+
+.weather-panel iframe {
   display: block;
   width: 100%;
-  height: 280px;
+  height: 450px;
   border: 0;
-  border-radius: 6px;
 }
 
-.weather-widget-link {
+.weather-panel-footer {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 12px;
+  padding: 14px 18px;
+  font-size: 0.8rem;
+  font-family: 'JetBrains Mono', monospace;
+  color: rgba(255, 255, 255, 0.75);
+}
+
+.weather-panel-footer a {
   display: inline-flex;
   align-items: center;
   gap: 6px;
-  margin-top: 10px;
-  font-size: 0.8rem;
-  font-family: 'JetBrains Mono', monospace;
   color: rgba(255, 255, 255, 0.75);
   text-decoration: none;
   transition: color 0.3s ease;
 }
 
-.weather-widget-link:hover {
+.weather-panel-footer a:hover {
   color: #ffffff;
+}
+
+@media (max-width: 768px) {
+  .weather-panel iframe {
+    height: 320px;
+  }
+
+  .weather-panel-footer {
+    flex-direction: column;
+    align-items: flex-start;
+    gap: 8px;
+  }
 }
 
 .live-pulse {
