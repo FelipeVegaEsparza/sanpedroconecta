@@ -111,7 +111,10 @@ const cspDirectives = {
     "https://video.ipstream.cl:3710",
     "blob:"
   ],
-  frameSrc: ["'none'"],
+  frameSrc: [
+    "https://embed.windy.com",
+    "https://www.windy.com"
+  ],
   objectSrc: ["'none'"],
   baseUri: ["'self'"],
   formAction: ["'self'"],
