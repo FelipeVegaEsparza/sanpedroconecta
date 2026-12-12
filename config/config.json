@@ -4,7 +4,7 @@
   "clientId": "cmkrey76u001yx1fzyexbeqpc",
   "sonicpanel_port": "8002",
   "ipstream_base_url": "https://dashboard.ipstream.cl/api/public",
-  "sonicpanel_stream_url": "https://stream2.ipstream.cl/8002/stream",
+  "sonicpanel_stream_url": "https://stream.ipstream.cl/8082/stream",
   "sonicpanel_api_url": "https://stream2.ipstream.cl/cp/get_info.php?p=8002",
   "cache_version": "v1",
   "offline_page": "/offline.html",

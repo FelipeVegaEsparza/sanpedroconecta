@@ -178,8 +178,8 @@
     <!-- Home Section -->
     <section id="home-section" class="dynamic-section">
       
-      <!-- Hero Carousel -->
-      <div class="hero-section">
+      <!-- Hero Carousel (oculto) -->
+      <div class="hero-section" style="display: none;">
         <div class="container">
           <div class="hero-carousel-container glass-effect">
             <div class="swiper hero-swiper">
@@ -202,13 +202,13 @@
       <!-- Main Content Grid -->
       <div class="content-grid">
         <div class="container">
-          <div class="grid-layout">
+          <div class="grid-layout" style="grid-template-columns: 1fr;">
             
-            <!-- Main Content Column -->
-            <div class="main-content">
+            <!-- Main Content Column (oculto: solo contenía noticias) -->
+            <div class="main-content" style="display: none;">
               
-              <!-- Breaking News Ticker -->
-              <div class="breaking-news glass-effect">
+              <!-- Breaking News Ticker (oculto) -->
+              <div class="breaking-news glass-effect" style="display: none;">
                 <div class="breaking-label">
                   <i class="fas fa-bolt"></i>
                   <span>ÚLTIMAS NOTICIAS</span>
@@ -220,8 +220,8 @@
                 </div>
               </div>
               
-              <!-- Featured News Grid -->
-              <div class="featured-news">
+              <!-- Featured News Grid (oculto) -->
+              <div class="featured-news" style="display: none;">
                 <h2 class="section-title">
                   <span class="title-text">Noticias Destacadas</span>
                   <div class="title-line"></div>
@@ -560,7 +560,6 @@
           <h4>Navegación</h4>
           <ul class="footer-links">
             <li><a href="#" onclick="radioPulse.showSection('home')">Inicio</a></li>
-            <li><a href="#" onclick="radioPulse.showSection('news')">Noticias</a></li>
             <li><a href="#" onclick="radioPulse.showSection('programs')">Programas</a></li>
             <li><a href="#" onclick="radioPulse.showSection('multimedia')">Multimedia</a></li>
           </ul>
