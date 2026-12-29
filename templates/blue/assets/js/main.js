@@ -343,67 +343,30 @@ class BlueTemplate extends TemplateBase {
 
     this._populateContactCover();
 
-    form.addEventListener('submit', async (e) => {
+    const WHATSAPP_NUMBER = '56996987008';
+
+    form.addEventListener('submit', (e) => {
       e.preventDefault();
-      const btn = form.querySelector('.contact-submit-btn');
       const feedback = document.getElementById('contact-feedback');
       const name = document.getElementById('contact-name').value.trim();
       const email = document.getElementById('contact-email').value.trim();
       const subject = document.getElementById('contact-subject').value.trim();
       const message = document.getElementById('contact-message').value.trim();
 
-      btn.disabled = true;
-      btn.innerHTML = '<i class="fas fa-spinner fa-spin"></i> Enviando...';
+      const text = 'Hola, mi nombre es ' + name + '\n' +
+        'Email: ' + email + '\n' +
+        'Asunto: ' + subject + '\n' +
+        'Mensaje: ' + message;
 
-      try {
-        const resp = await fetch('/config/config.json');
-        const config = await resp.json();
-        const mailTo = config.contact_email || 'contacto@radio.cl';
+      const whatsappUrl = 'https://wa.me/' + WHATSAPP_NUMBER + '?text=' + encodeURIComponent(text);
+      window.open(whatsappUrl, '_blank', 'noopener,noreferrer');
 
-        const formData = new FormData();
-        formData.append('name', name);
-        formData.append('email', email);
-        formData.append('subject', subject);
-        formData.append('message', message);
-
-        if (config.contact_form_endpoint) {
-          const sendResp = await fetch(config.contact_form_endpoint, {
-            method: 'POST',
-            body: formData,
-            headers: { 'Accept': 'application/json' }
-          });
-          if (!sendResp.ok) {
-            throw new Error('Formspree error: ' + sendResp.status);
-          }
-        } else {
-          const mailBody = 'Nombre: ' + name + '%0D%0A' +
-            'Email: ' + email + '%0D%0A' +
-            'Asunto: ' + subject + '%0D%0A' +
-            'Mensaje: ' + message;
-
-          const mailtoLink = 'mailto:' + mailTo + '?subject=' +
-            encodeURIComponent('Contacto desde la web: ' + subject) +
-            '&body=' + mailBody;
-
-          window.location.href = mailtoLink;
-        }
-
-        if (feedback) {
-          feedback.className = 'contact-feedback success';
-          feedback.textContent = 'Gracias por tu mensaje. Te responderemos pronto.';
-          feedback.style.display = 'block';
-        }
-        form.reset();
-      } catch (err) {
-        if (feedback) {
-          feedback.className = 'contact-feedback error';
-          feedback.textContent = 'Error al enviar el mensaje. Intenta de nuevo.';
-          feedback.style.display = 'block';
-        }
-      } finally {
-        btn.disabled = false;
-        btn.innerHTML = '<i class="fas fa-paper-plane"></i><span>Enviar mensaje</span>';
+      if (feedback) {
+        feedback.className = 'contact-feedback success';
+        feedback.textContent = 'Se abrirá WhatsApp para enviar tu mensaje.';
+        feedback.style.display = 'block';
       }
+      form.reset();
     });
   }
 
